@@ -1,4 +1,4 @@
-const URL = "../model/";
+﻿const URL = "../model/";
 
 let model;
 let webcam;
@@ -6,6 +6,7 @@ let maxPredictions;
 
 let startTime;
 let exerciseCompleted = false;
+let timerInterval;
 
 async function init() {
 
@@ -35,6 +36,12 @@ async function init() {
     await setupWebcam();
 
     startTime = Date.now();
+
+    timerInterval =
+        setInterval(
+            updateTimer,
+            1000
+        );
 }
 
 async function setupWebcam() {
@@ -66,6 +73,12 @@ async function setupWebcam() {
 
 async function loop() {
 
+    if (
+        exerciseCompleted
+    ) {
+        return;
+    }
+
     webcam.update();
 
     await predict();
@@ -73,6 +86,46 @@ async function loop() {
     window.requestAnimationFrame(
         loop
     );
+}
+
+function updateTimer() {
+
+    if (
+        exerciseCompleted
+    ) {
+        return;
+    }
+
+    const elapsedSeconds =
+        Math.floor(
+            (
+                Date.now()
+                -
+                startTime
+            ) / 1000
+        );
+
+    const mins =
+        Math.floor(
+            elapsedSeconds / 60
+        );
+
+    const secs =
+        elapsedSeconds % 60;
+
+    document.getElementById(
+        "timer"
+    ).innerText =
+
+        String(mins)
+            .padStart(2, '0')
+
+        + ":"
+
+        +
+
+        String(secs)
+            .padStart(2, '0');
 }
 
 async function predict() {
@@ -128,6 +181,21 @@ async function predict() {
             "selectedExercise"
         );
 
+    console.log(
+        "Selected:",
+        selectedExercise
+    );
+
+    console.log(
+        "Predicted:",
+        highest.className
+    );
+
+    console.log(
+        "Confidence:",
+        confidence
+    );
+
     let feedback =
         "Perform the selected exercise";
 
@@ -147,41 +215,15 @@ async function predict() {
             exerciseCompleted =
                 true;
 
-            const elapsedSeconds =
-                Math.floor(
-                    (
-                        Date.now()
-                        -
-                        startTime
-                    ) / 1000
-                );
+            clearInterval(
+                timerInterval
+            );
 
-            const mins =
-                Math.floor(
-                    elapsedSeconds / 60
-                );
-
-            const secs =
-                elapsedSeconds % 60;
-
-            document.getElementById(
-                "timer"
-            ).innerText =
-
-                String(mins)
-                    .padStart(2, '0')
-
-                + ":"
-
-                +
-
-                String(secs)
-                    .padStart(2, '0');
+            webcam.stop();
 
             feedback =
-                "Exercise Completed Successfully";
+                "Exercise Completed Successfully ✓";
         }
-
     }
 
     document.getElementById(
