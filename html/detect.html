@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Exercise Detection</title>
+
+    <link rel="stylesheet"
+          href="../css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/pose@0.8/dist/teachablemachine-pose.min.js"></script>
+</head>
+<body>
+
+    <div class="detect-container">
+
+        <div class="detect-header">
+
+            <h1>Exercise Pose Detection</h1>
+
+            <h2 id="exerciseTitle">
+                Loading...
+            </h2>
+
+        </div>
+
+        <div class="detect-layout">
+
+            <!-- Webcam Section -->
+
+            <div class="webcam-section">
+
+                <div id="webcam-container"
+                     class="webcam-box">
+                </div>
+
+            </div>
+
+            <!-- Results Section -->
+
+            <div class="results-section">
+
+                <div class="info-card">
+
+                    <h3>Prediction</h3>
+
+                    <p id="prediction">
+                        Waiting...
+                    </p>
+
+                </div>
+
+                <div class="info-card">
+
+                    <h3>Confidence</h3>
+
+                    <p id="confidence">
+                        0%
+                    </p>
+
+                </div>
+
+                <div class="info-card">
+
+                    <h3>Feedback</h3>
+
+                    <p id="feedback">
+                        Perform the selected exercise
+                    </p>
+
+                </div>
+
+                <div class="info-card">
+
+                    <h3>Timer</h3>
+
+                    <p id="timer">
+                        00:00
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <a href="exercise.html">
+
+            <button class="back-btn">
+
+                Back to Exercises
+
+            </button>
+
+        </a>
+
+    </div>
+
+    <script>
+
+const exercise =
+localStorage.getItem(
+    "selectedExercise"
+);
+
+document.getElementById(
+    "exerciseTitle"
+).innerText =
+exercise;
+
+    </script>
+
+    <script src="../js/pose.js"></script>
+
+</body>
+</html>

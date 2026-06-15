@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Exercise</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <div class="exercise-container">
+
+        <h1>Select an Exercise</h1>
+
+        <p class="exercise-subtitle">
+            Choose an exercise to begin AI pose detection
+        </p>
+
+        <div class="exercise-grid">
+
+            <div class="exercise-card"
+                 onclick="selectExercise('Jumping star')">
+
+                <img src="../assets/jumping-star.jpeg"
+                     alt="Jumping Star">
+
+                <div class="card-content">
+                    <h3>Jumping Star</h3>
+                    <p>Full body movement exercise</p>
+                </div>
+
+            </div>
+
+            <div class="exercise-card"
+                 onclick="selectExercise('Hamstring')">
+
+                <img src="../assets/hamstring.jpeg"
+                     alt="Hamstring">
+
+                <div class="card-content">
+                    <h3>Hamstring Stretch</h3>
+                    <p>Improve leg flexibility</p>
+                </div>
+
+            </div>
+
+            <div class="exercise-card"
+                 onclick="selectExercise('Back Stretch')">
+
+                <img src="../assets/back-stretch.jpeg"
+                     alt="Back Stretch">
+
+                <div class="card-content">
+                    <h3>Back Stretch</h3>
+                    <p>Improve posture and mobility</p>
+                </div>
+
+            </div>
+
+            <div class="exercise-card"
+                 onclick="selectExercise('Shoulder Stretch')">
+
+                <img src="../assets/shoulder-stretch.jpeg"
+                     alt="Shoulder Stretch">
+
+                <div class="card-content">
+                    <h3>Shoulder Stretch</h3>
+                    <p>Increase shoulder flexibility</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function selectExercise(exercise){
+
+            localStorage.setItem(
+                "selectedExercise",
+                exercise
+            );
+
+            window.location.href =
+                "detect.html";
+        }
+
+    </script>
+
+</body>
+</html>
